@@ -24,16 +24,16 @@ public class BasicDefinitions
 	public static BasicDefinitions basicDef;
 //	public static WebDriver driver;
 	
-	public static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
-	public static ThreadLocal<Scenario> scenario = new ThreadLocal<>();
+	private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+	private static ThreadLocal<Scenario> scenario = new ThreadLocal<>();
 	
 	
 	static ConfigFileReader config;
 //	public static String tc_id = "", tc_Description = "", featureName ="";
 	
-	public static ThreadLocal<String>TC_id = new ThreadLocal<>();
-	public static ThreadLocal<String> TC_Description = new ThreadLocal<>();
-	public static ThreadLocal<String>FeatureName = new ThreadLocal<>();
+	private static ThreadLocal<String>TC_id = new ThreadLocal<>();
+	private static ThreadLocal<String> TC_Description = new ThreadLocal<>();
+	private static ThreadLocal<String>FeatureName = new ThreadLocal<>();
 //	public static Scenario scenario = null;
 	
 	public static ThreadLocal<LocalDateTime> startTime = new ThreadLocal<>();
@@ -41,16 +41,33 @@ public class BasicDefinitions
 	public static HashMap<String, HashMap<String, HashMap<String, HashMap<String, String>>>> jsontestdataHashMap = new HashMap<>();
 	
 	
-	public static String getTC_id() {
-	    return TC_id.get();
+	public static WebDriver getDriver()
+	{
+		return driver.get();
+	}
+	
+	public static void setDriver(WebDriver webDriver)
+	{
+		driver.set(webDriver);
+	}
+	
+	public static ThreadLocal<Scenario> getScenario() {
+		return scenario;
+	}
+	
+	
+	public static ThreadLocal<String> getTC_id() {
+	    return TC_id;
+	}
+	
+	
+
+	public static ThreadLocal<String> getTC_Description() {
+	    return TC_Description;
 	}
 
-	public static String getTC_Description() {
-	    return TC_Description.get();
-	}
-
-	public static String getFeatureName() {
-	    return FeatureName.get();
+	public static ThreadLocal<String> getFeatureName() {
+	    return FeatureName;
 	}
 	
 	public static void launchBrowser() throws IOException
@@ -108,6 +125,7 @@ public class BasicDefinitions
 //			driver.close();
 			driver.get().close();
 			driver.get().quit();
+			driver.remove();
 			
 		}
 		

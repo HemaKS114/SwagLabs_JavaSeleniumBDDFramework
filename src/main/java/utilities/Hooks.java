@@ -1,6 +1,7 @@
 package utilities;
 
 import java.io.File;
+import java.sql.DriverManager;
 import java.time.LocalDateTime;
 import java.util.Date;
 
@@ -29,26 +30,27 @@ public class Hooks
 //		BasicDefinitions.FeatureName = FileNameUtils.getBaseName(scenario.getUri().toString());
 //		BasicDefinitions.featureName = BasicDefinitions.FeatureName.get();
 		
-		BasicDefinitions.scenario.set(scenario);
-		scenario = BasicDefinitions.scenario.get();
-		BasicDefinitions.TC_id.set(scenario.getName().split("-")[0].trim());
-		BasicDefinitions.TC_Description.set(scenario.getName().split("-")[1].trim());
-		BasicDefinitions.FeatureName.set(FileNameUtils.getBaseName(scenario.getUri().toString()));
+		BasicDefinitions.getScenario().set(scenario);
+		scenario = BasicDefinitions.getScenario().get();
+		
+		BasicDefinitions.getTC_id().set(scenario.getName().split("-")[0].trim());
+		BasicDefinitions.getTC_Description().set(scenario.getName().split("-")[1].trim());
+		BasicDefinitions.getFeatureName().set(FileNameUtils.getBaseName(scenario.getUri().toString()));
 		BasicDefinitions.getTC_id();
 		BasicDefinitions.getTC_Description();
 		BasicDefinitions.getFeatureName();
 		
 		BasicDefinitions.startTime.set(LocalDateTime.now());
 		
-		BasicDefinitions.scenario.get().log(
+		BasicDefinitions.getScenario().get().log(
 			    "Browser: " + System.getProperty("browser", "chrome")
 			);
 
-			BasicDefinitions.scenario.get().log(
+			BasicDefinitions.getScenario().get().log(
 			    "Thread ID: " + Thread.currentThread().getId()
 			);
 
-			BasicDefinitions.scenario.get().log(
+			BasicDefinitions.getScenario().get().log(
 			    "Start Time: " + BasicDefinitions.startTime.get()
 			);
 		
@@ -64,8 +66,8 @@ public class Hooks
 		
 		try {
 			
-			WebDriver driver = BasicDefinitions.driver.get();
-	        Scenario scenario = BasicDefinitions.scenario.get();
+			WebDriver driver = BasicDefinitions.getDriver();
+	        Scenario scenario = BasicDefinitions.getScenario().get();
 		byte[] screenshot = ((TakesScreenshot)driver).getScreenshotAs(OutputType.BYTES);
 		
 		scenario.attach(screenshot, "image/png", "Screenshot of this step:");
@@ -87,11 +89,11 @@ public class Hooks
 	    
 	    LocalDateTime endTime = LocalDateTime.now();
 
-	    BasicDefinitions.scenario.get().log(
+	    BasicDefinitions.getScenario().get().log(
 	        "End Time: " + endTime
 	    );
 
-	    BasicDefinitions.scenario.get().log(
+	    BasicDefinitions.getScenario().get().log(
 	        "Execution Duration: " +
 	        java.time.Duration.between(
 	            BasicDefinitions.startTime.get(), endTime

@@ -40,7 +40,7 @@ public class ConfigFileReader
 	
 	public void maximizeWindow() {
 		
-		BasicDefinitions.driver.get().manage().window().maximize();
+		BasicDefinitions.getDriver().manage().window().maximize();
 		
 	}
 }
