@@ -25,7 +25,7 @@ public class CommonMethods
 		BasicDefinitions.jsontestdataHashMap.clear();
 		try {
 		
-		String filePath = System.getProperty("user.dir")+File.separator+"src"+File.separator+"test"+File.separator+"resources"+File.separator+"TestData"+File.separator+BasicDefinitions.getFeatureName().get()+"_testdata.json";
+		String filePath = System.getProperty("user.dir")+File.separator+"src"+File.separator+"test"+File.separator+"resources"+File.separator+"TestData"+File.separator+BasicDefinitions.getFeatureName().get().toLowerCase()+"_testdata.json";
 		
 		obj = new JSONParser().parse(new FileReader(filePath));
 		
